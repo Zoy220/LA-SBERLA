@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA SBERLA - Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4em;
+      margin-bottom: 30px;
+      color: #ff5050;
+    }
+
+    #countdown {
+      font-size: 2em;
+      background-color: #222;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 80, 80, 0.5);
+    }
+
+    .expired {
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>LA SBERLA</h1>
+  <div id="countdown">Caricamento...</div>
+
+  <script>
+    // Data di fine: 27 settembre 2025 ore 21:00 (ora locale)
+    const targetDate = new Date("2025-09-27T21:00:00").getTime();
+
+    const countdown = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        countdown.innerHTML = "È arrivata LA SBERLA!";
+        countdown.classList.add("expired");
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `${days} giorni ${hours} ore ${minutes} min ${seconds} sec`;
+    }
+
+    updateCountdown(); // Call once immediately
+    const interval = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
